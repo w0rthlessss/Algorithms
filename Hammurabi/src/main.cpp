@@ -105,30 +105,32 @@ namespace
 
 	void PrintReport(const GameRound& game)
 	{
-		std::cout << "\n--- Отчёт о городе ---\n";
-		if (!game.IsFinished())
-			std::cout << "Год правления: " << game.GetRoundNumber() << '\n';
-		if (game.GetPeopleStarved() != 0)
-			std::cout << "Умерли от голода: " << game.GetPeopleStarved() << '\n';
-		if (game.GetPeopleArrived() != 0)
-			std::cout << "Прибыли жители: " << game.GetPeopleArrived() << '\n';
+		std::cout << "\nМой повелитель, соизволь поведать тебе\n"
+			<< "в году " << game.GetRoundNumber() << " твоего высочайшего правления\n";
+		if (game.GetPeopleStarved() != 0) {
+			std::cout << game.GetPeopleStarved() << " человек умерли с голоду";
+			if (game.GetPeopleArrived() != 0)
+				std::cout << ", и " << game.GetPeopleArrived()
+					<< " человек прибыли в наш великий город";
+			std::cout << ";\n";
+		}
+		else if (game.GetPeopleArrived() != 0)
+			std::cout << game.GetPeopleArrived() << " человек прибыли в наш великий город;\n";
 		if (game.IsPlagued())
-			std::cout << "В городе была чума: население сократилось вдвое.\n";
-		std::cout << "Население: " << game.GetPopulation()
-			<< "\nСобрано пшеницы: " << game.GetWheatHarvested()
-			<< ", с каждого акра: " << game.GetWheatPerAcre()
-			<< "\nКрысы уничтожили: " << game.GetWheatLost()
-			<< "\nПшеницы в запасе: " << std::fixed << std::setprecision(1) << game.GetWheat()
-			<< "\nЗемля города: " << game.GetCityArea() << " акров\n";
+			std::cout << "Чума уничтожила половину населения;\n";
+		std::cout << "Население города сейчас составляет " << game.GetPopulation() << " человек;\n"
+			<< "Мы собрали " << game.GetWheatHarvested() << " бушелей пшеницы, по "
+			<< game.GetWheatPerAcre() << " бушеля с акра;\n"
+			<< "Крысы истребили " << game.GetWheatLost() << " бушелей пшеницы, оставив "
+			<< std::defaultfloat << std::setprecision(15) << game.GetWheat() << " бушеля в амбарах;\n"
+			<< "Город сейчас занимает " << game.GetCityArea() << " акров;\n";
 		if (!game.IsFinished())
-			std::cout << "Цена акра: " << game.GetAcrePrice() << " бушелей\n";
+			std::cout << "1 акр земли стоит сейчас " << game.GetAcrePrice() << " бушель.\n";
 	}
 }
 
 int main()
 {
-
-	// Строки программы и кодовые страницы консоли используют UTF-8.
 #ifdef _WIN32
 	SetConsoleCP(CP_UTF8);
 	SetConsoleOutputCP(CP_UTF8);
@@ -168,16 +170,17 @@ int main()
 			return 0;
 		}
 
+		std::cout << "Что пожелаешь, повелитель?\n";
 		int acresBought{};
 		int acresSold{};
 		int wheatForFood{};
 		int acresToSow{};
 		const char* error = "";
 		do {
-			if (!ReadInt("Сколько акров купить? ", acresBought)
-				|| !ReadInt("Сколько акров продать? ", acresSold)
-				|| !ReadInt("Сколько бушелей выделить на еду? ", wheatForFood)
-				|| !ReadInt("Сколько акров засеять? ", acresToSow))
+			if (!ReadInt("Сколько акров земли повелеваешь купить? ", acresBought)
+				|| !ReadInt("Сколько акров земли повелеваешь продать? ", acresSold)
+				|| !ReadInt("Сколько бушелей пшеницы повелеваешь съесть? ", wheatForFood)
+				|| !ReadInt("Сколько акров земли повелеваешь засеять? ", acresToSow))
 			{
 				if (!SaveGame(game)) {
 					std::cerr << "Ввод завершён, но сохранить игру не удалось.\n";
@@ -188,7 +191,10 @@ int main()
 			}
 			if (game.NextRound(acresBought, acresSold, wheatForFood, acresToSow, error))
 				break;
-			std::cout << error << " Введите решения заново.\n";
+			std::cout << "О, повелитель, пощади нас! У нас только " << game.GetPopulation()
+				<< " человек, " << game.GetWheat() << " бушелей пшеницы и "
+				<< game.GetCityArea() << " акров земли!\n"
+				<< error << " Введите решения заново.\n";
 		} while (true);
 	}
 
