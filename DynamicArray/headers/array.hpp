@@ -49,6 +49,8 @@ public:
 
     Iterator reverseIterator();
     ConstIterator reverseIterator() const;
+
+    
 };
 #include "../src/array_iterator.cpp"
 #include "../src/array.cpp"
