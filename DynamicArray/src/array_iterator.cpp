@@ -7,6 +7,7 @@ template<bool isConst>
 class Array<T>::_It final{
 private:
     using Pointer = std::conditional_t<isConst, const T*, T*>;
+    using Reference = std::conditional_t<isConst, const T&, T&>;
 
     Pointer data;
     int size_;
@@ -42,5 +43,21 @@ public:
     }
 
     //operators override
+
+    _It& operator++() {
+        next();
+        return *this;
+    }
+
+    _It operator++(int){
+        _It temp = *this;
+        next();
+        return temp;
+    }
+
+    Reference operator*() const{
+        assert(hasNext());
+        return data[index];
+    }
 
 };

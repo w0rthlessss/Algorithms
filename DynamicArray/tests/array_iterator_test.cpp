@@ -216,3 +216,70 @@ TEST(ArrayIteratorTest, StringIterator) {
 
     EXPECT_FALSE(it.hasNext());
 }
+
+TEST(ArrayIteratorTest, Dereference) {
+    Array<int> array;
+    array.insert(10);
+
+    auto it = array.iterator();
+
+    EXPECT_EQ(*it, 10);
+
+    *it = 20;
+
+    EXPECT_EQ(array[0], 20);
+}
+
+TEST(ArrayIteratorTest, PrefixIncrement) {
+    Array<int> array;
+    array.insert(10);
+    array.insert(20);
+
+    auto it = array.iterator();
+
+    EXPECT_EQ(*(++it), 20);
+    EXPECT_EQ(*it, 20);
+}
+
+TEST(ArrayIteratorTest, PostfixIncrement) {
+    Array<int> array;
+    array.insert(10);
+    array.insert(20);
+
+    auto it = array.iterator();
+
+    EXPECT_EQ(*(it++), 10);
+    EXPECT_EQ(*it, 20);
+}
+
+TEST(ArrayIteratorTest, ConstDereference) {
+    Array<int> array;
+    array.insert(10);
+
+    const auto& const_array = array;
+
+    auto it = const_array.iterator();
+
+    static_assert(
+        std::is_same_v<decltype(*it), const int&>
+    );
+
+    EXPECT_EQ(*it, 10);
+}
+
+TEST(ArrayIteratorTest, ReverseOperatorIteration) {
+    Array<int> array;
+
+    for (int i = 0; i < 10; ++i) {
+        array.insert(i);
+    }
+
+    int expected = 9;
+
+    for (auto it = array.reverseIterator(); it.hasNext(); ++it) {
+        ASSERT_GE(expected, 0);
+        EXPECT_EQ(*it, expected--);
+    }
+
+    EXPECT_EQ(expected, -1);
+}
