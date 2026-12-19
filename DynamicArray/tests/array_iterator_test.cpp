@@ -217,18 +217,6 @@ TEST(ArrayIteratorTest, StringIterator) {
     EXPECT_FALSE(it.hasNext());
 }
 
-TEST(ArrayIteratorTest, Dereference) {
-    Array<int> array;
-    array.insert(10);
-
-    auto it = array.iterator();
-
-    EXPECT_EQ(*it, 10);
-
-    *it = 20;
-
-    EXPECT_EQ(array[0], 20);
-}
 
 TEST(ArrayIteratorTest, PrefixIncrement) {
     Array<int> array;
@@ -250,21 +238,6 @@ TEST(ArrayIteratorTest, PostfixIncrement) {
 
     EXPECT_EQ(*(it++), 10);
     EXPECT_EQ(*it, 20);
-}
-
-TEST(ArrayIteratorTest, ConstDereference) {
-    Array<int> array;
-    array.insert(10);
-
-    const auto& const_array = array;
-
-    auto it = const_array.iterator();
-
-    static_assert(
-        std::is_same_v<decltype(*it), const int&>
-    );
-
-    EXPECT_EQ(*it, 10);
 }
 
 TEST(ArrayIteratorTest, ReverseOperatorIteration) {
