@@ -7,7 +7,6 @@ template<bool isConst>
 class Array<T>::_It final{
 private:
     using Pointer = std::conditional_t<isConst, const T*, T*>;
-    using Reference = std::conditional_t<isConst, const T&, T&>;
 
     Pointer data;
     int size_;
