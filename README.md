@@ -5,3 +5,5 @@ Lab assignments for "Analysis and development of algorithms" at ITMO University
 
 - [Hammurabi](./Hammurabi/)
 - [DynamicArray](./DynamicArray/)
+- [QuickSort]()
+- [Dice](./Dice/)
